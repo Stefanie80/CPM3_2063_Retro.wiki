@@ -15,3 +15,10 @@ The filesystem on the 8MB drives can have up to 511 files each. 8MB / 512 equals
 The 4 primary partitions on the SD card are located using the partition table. The size is then set accordingly during cold boot.
 
 The 8MB emulated drives all reside on the first partition, and their offsets from the start are hardcoded in the driver. During cold boot, the starting block of the first partition is added to these offsets. Therefore, the first partition can start at an arbitrary position, but the locations within that partition are fixed.
+
+
+### Possibilities
+
+***
+If the support for 8MB drives is not desired, quite a bit of common memory can be saved. To do so, only the XDPH's for those drives need to be commented out. At some point, this may be a flag with IF / ENDIF blocks.
+Each XDPH is 36 Bytes, not including allocation vectors. So disabling those drives would save at least 432 Bytes.
