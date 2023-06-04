@@ -14,10 +14,14 @@
 ***
 
 
-VDP console.
+VDP console:
 
 Simple text output is working, but no control functions are implemented yet.
 
+RAM access:
+
+It is now possible to copy any 2k part of the extended 512kB RAM into a designated window.
+Writing and management functions yet to come.
 
 ### Untested:
 
@@ -25,13 +29,12 @@ Simple text output is working, but no control functions are implemented yet.
 
 
 Printer port.
+Joystick inputs
 
 ### Not implemented yet:
 
 ***
 
-
-Joystick inputs
 
 Terminal control functions
 
