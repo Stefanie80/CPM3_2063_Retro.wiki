@@ -61,3 +61,13 @@ For B=0, set D=0 to load a block into the window, and D=1 to write the window in
 For both, load the block number into the E register.
 
 The actual transfer of data is done by a single LDIR command.
+
+### EXIT.COM
+
+***
+
+This small tool executes only 3 opcodes, DI;NOP;HALT.
+
+It is mostly useless on a hardware system, 
+
+but it will cleanly exit the 2063 emulator.
