@@ -14,4 +14,4 @@ But since the bootloader resides in that bank 0, that puts a hard limit on the s
 The current version of the bootloader is ~7500 Bytes, including 2048 Bytes for a bitmap font for the VDP.
 The banked portion of CP/M 3 starts at address 0x1E00, or 7680 bytes. So there is not much room left. The font data can probably be overwritten safely, but that same area is also used for directory buffers after booting. All of this is to be considered when expanding the system or relocating functions.
 
-Right now, the bootloader is configured to load CP/M3.SYS from the first 8MB drive on the first partition. Once the OS is loaded and initialized, all configured drives are available and CCP.COM is then loaded from drive A:, which is configured to the second partition of the SD card.
+Right now, the bootloader is configured to load CPM3.SYS from the first 8MB drive on the first partition. Once the OS is loaded and initialized, all configured drives are available and CCP.COM is then loaded from drive A:, which is configured to the second partition of the SD card.
