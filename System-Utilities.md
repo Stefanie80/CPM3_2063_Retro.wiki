@@ -52,6 +52,8 @@ Please be very careful with the write function in particular. There is nothing p
 
 The calling convention is very similar to a normal BDOS call.
 
+Load the C register with 0xFF to call BDOS function 255.
+
 Load the B register with a 1 to initialize the window location.
 
 Load the B register with a 0 for read/write operations.
@@ -59,6 +61,8 @@ Load the B register with a 0 for read/write operations.
 For B=0, set D=0 to load a block into the window, and D=1 to write the window into a block
 
 For both, load the block number into the E register.
+
+Then do a "call 5" to execute the command.
 
 The actual transfer of data is done by a single LDIR command.
 
