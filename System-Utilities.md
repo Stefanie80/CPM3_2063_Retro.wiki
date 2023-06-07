@@ -1,0 +1,63 @@
+### COLOR.COM
+
+***
+Get/Set the current background and foreground colors for the VDP console.
+
+When invoked without parameters, it will print the current colors, and a short usage summary.
+
+To set new colors, you have to specify two new colors as single hex digits [0..F].
+
+Letters A..F can be upper or lower case. 
+
+Color codes are written to the VDP without alteration, so the colors are as specified 
+in Table 2-1 of the VDP programmers guide.
+These are:
+* 0 Transparent
+* 1 Black
+* 2 Medium Green
+* 3 Light Green
+* 4 Dark Blue
+* 5 Light Blue
+* 6 Dark Red
+* 7 Cyan (Aqua Blue)
+* 8 Medium Red
+* 9 Light Red
+* A Dark Yellow
+* B Light Yellow
+* C Dark Green
+* D Magenta (Purple)
+* E Gray
+* F White
+
+Note that "Transparent" will appear black on screen.
+
+
+### XMM.RSX
+
+***
+This RSX provides access to the full 512kB RAM of the Retro! board.
+
+If you want to use it in your program, you should attach it to your binary using the GENCOM utility by DRI.
+
+The RSX creates a 2kB window area below the BDOS in common memory, and returns the base address of this window to your program.
+
+You can then use the read function to read any 2kB block into the window, and the write function to write back the window to a block of RAM.
+
+Both of these calls take a single byte as a parameter, dividing the 512kB RAM into 256x2kB blocks.
+
+In other words, the upper nibble of the parameter byte is used as the bank number, and the lower nibble is divided by 2 to get the offset within the selected bank.
+
+Please be very careful with the write function in particular. There is nothing preventing you from writing over parts of the operating system or buffers in use by CP/M. This can result in all kinds of errors, including corrupted filesystems.
+
+
+The calling convention is very similar to a normal BDOS call.
+
+Load the B register with a 1 to initialize the window location.
+
+Load the B register with a 0 for read/write operations.
+
+For B=0, set D=0 to load a block into the window, and D=1 to write the window into a block
+
+For both, load the block number into the E register.
+
+The actual transfer of data is done by a single LDIR command.
