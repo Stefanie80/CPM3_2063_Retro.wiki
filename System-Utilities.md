@@ -66,6 +66,20 @@ Then do a "call 5" to execute the command.
 
 The actual transfer of data is done by a single LDIR command.
 
+### XMMS.COM
+
+***
+
+This is just a little tool to test the extended memory manager RSX. 
+
+But it is also useful for getting a quick view of what is happening outside of the normal CPU address space.
+
+It needs to be linked with XMM.RSX in order to work, or XMM.RSX must be loaded.
+
+All the program does is initialize the XMM window, read each block of memory in, and iterate over all the bytes. If a block is all zeroes, it prints a 0, else it prints a *.
+
+It prints one line for each 32k bank of memory.
+
 ### EXIT.COM
 
 ***
