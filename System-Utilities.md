@@ -60,7 +60,7 @@ Load the B register with a 0 for read/write operations.
 
 For B=0, set D=0 to load a block into the window, and D=1 to write the window into a block
 
-For both, load the block number into the E register.
+For B=0, load the block number into the E register.
 
 Then do a "call 5" to execute the command.
 
