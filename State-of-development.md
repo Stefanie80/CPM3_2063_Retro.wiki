@@ -16,12 +16,20 @@
 
 VDP console:
 
-Simple text output is working, but no control functions are implemented yet.
+The VDP console now handles the most common control codes, as well as some functions of the ADM3 terminal command set.
+
+The single-byte commands are Space/Backspace, Linefeed/Upline, Carriage return and Clear Screen.
+
+Multi-Byte commands implemented are cursor positioning (ESC=XY), 
+
+set reverse text (ESC G 4/T) and normal text (ESC G 0/P).
+
 
 RAM access:
 
 It is now possible to copy any 2k part of the extended 512kB RAM into a designated window.
-Writing and management functions yet to come.
+
+The contents of said window can be written back to any 2kB block of RAM.
 
 ### Untested:
 
@@ -35,8 +43,6 @@ Joystick inputs
 
 ***
 
-
-Terminal control functions
 
 IRQ driven serial ports
 
