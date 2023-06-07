@@ -4,12 +4,9 @@
 
 * SIO interrupts
 * VDP functions:
-* Set colors
 * Graphics mode
 * Putpixel routine
-* Terminal control functions
-* Saving font data in bank E
-* Reload font at warm boot
+* More terminal control functions
 * Optimize SPI code
 
 ...probably a lot more
