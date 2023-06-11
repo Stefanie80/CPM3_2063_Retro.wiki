@@ -53,3 +53,5 @@ Please refer to USER.Z80 before using them.
 		C = 5 = Get/Set Colors
 			D = 0=get 1=set
 			E = FG:BG color code, 4 bit each
+		C = 6 = Clear Screen
+
