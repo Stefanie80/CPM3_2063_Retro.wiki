@@ -1,7 +1,12 @@
 Welcome to the CPM3_2063_Retro wiki!
 
 This will be the place for any documentation that is specific to the implementation of CP/M 3 on the 2063 Z80 Retro board.
-Please refer to the following for information on CP/M 3 in general:
+
+For information on the hardware, please visit: https://github.com/Z80-Retro
+
+For an emulator of this and many other retro platforms, please visit: https://github.com/EtchedPixels/EmulatorKit
+
+Please refer to the following for information on CP/M 3 in general: 
 
 [CP/M 3 System Manual](http://www.s100computers.com/Software%20Folder/CPM3%20BIOS%20Installation/CPM3%20System%20Guide.pdf)
 
