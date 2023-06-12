@@ -20,3 +20,7 @@ Once the OS is loaded and initialized, all configured drives are available and C
 The boot code loads the CCP to address 0x100, and immediately copies it into bank E for later.
 Once the CCP is saved, it loads the font data from VRAM to RAM, and saves it into bank E, too.
 Then, the upper half of the font (chars 128-255) are overwritten with inverted versions of the lower half chars. This modified font is then also saved to bank E. The modified font is currently used as default. This means the MSB of the character acts as a flag to print inverse text.
+
+At this time, i have created a separate ROM loader for this project. 
+
+It works pretty much the same behind the scenes. It reads the MBR, examines the partition table, and boots the first partition marked as active/bootable. The main difference is that it initializes the VDP early on with a nice logo, and both the bootloader and CP/M3 tie in nicely with that, to form a clean startup process. Yet it still is backwards compatible and should boot a card with John's implementation of CP/M 2.2 on it.
