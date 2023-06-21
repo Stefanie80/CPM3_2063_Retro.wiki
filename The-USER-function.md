@@ -34,6 +34,9 @@ Please refer to USER.Z80 before using them.
 		C = 4 = Restore CCP
 				 Source is bank E, 0x0. Size is 0x1000 (4kB)
 				 Destination is bank 1, 0x100 (The TPA)
+		C = 5 = Load/Save MBR
+			D = R/W flag (0=read,1=write)
+				Buffer adress is hardcoded to 0x8000
 
  	B = 1 = VDP functions
 		C = 0 = Put Pixel
