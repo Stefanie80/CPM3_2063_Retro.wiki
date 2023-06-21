@@ -4,7 +4,7 @@
 
 * SIO interrupts
 * VDP functions:
-* Proper delay function
+* Determine delay value from CPU clock
 * Graphics mode
 * Putpixel routine
 * More terminal control functions
