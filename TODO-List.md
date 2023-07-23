@@ -2,13 +2,13 @@
 
 ***
 
-* Add XModem Tool
+* Add ZModem/Kermit Tool
 * Boot Sector Replacement Tool
 * Y2K compliant DATE tool
 * Benchmarking Tools for Console and disk access
 * Optimize/Debug SPI code
 * SIO interrupts
-* Software Selectable Baudrates
+* Slow Baudrates
 * Add (hourly?) correction to RTC
 
 * VDP functions (on hold):
