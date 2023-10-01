@@ -106,3 +106,5 @@ you have to implement the MOVE function in your LDRBIOS.
 This function is not required otherwise, CPMLDR uses it exclusively for deblocking.    
 The really frustrating part is, there actually IS a working function called "move:" in the CPMLDR.    
 That does almost the same thing as the BIOS function. But CPMLDR doesn't use it for deblocking.     
+In theory, this "move:" function could be replaced by a jump to the BIOS MOVE function,     
+so it could benefit from the faster moving with LDIR as opposed to the byte-by-byte moving the CPMLDR does in 8080 assembly.    
