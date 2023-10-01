@@ -20,6 +20,39 @@ Documenting the whole interface would require more time than I can spare right n
 Notes here will be structured according to the sections in the CP/M 3 System Guide.
 
 
+### Notes on Section 2.5 Disk I/O
+
+***
+
+This is one of the worst parts of the whole documentation.   
+Almost the whole section is useless, and none of the important stuff is explained.   
+First, forget about the SETTRK, SETSEC and SETDMA routines.    
+Then forget about the READ and WRITE functions as well.   
+You don't need any of that. All of that is already implemented in BIOSKRNL.ASM.   
+Also, don't fall for the idea you were done with a DPH as described in section 3.3   
+
+Instead, refer to Section 4.7   
+It describes the XDPH, and that is what you actually need.   
+Basically it is a DPH with some additional fields _before_ the label.   
+Your READ and WRITE routines now have to import some global variables.   
+The crucial variables are:   
+**@ADRV**: The absolute drive number. This is the position of the drive in the drive table.     
+**@RDRV**: Relative drive number. This number is taken from the XDPH. CP/M 3 supports multiple disk controllers with multiple drives each.     
+       For each controller, you should write a separate driver. And if your driver supports multiple drives, the @RDRV number is what          
+       distinguishes them.    
+**@TRK,@SECT**: The track and sector of the block of data to be read or written     
+**@DMA**: The buffer address where the data should be read to, or written from     
+**@DBNK**: The bank number where the data buffer actually is. You have to switch to this bank right before the READ/WRITE operation.     
+**@CBNK**: The bank number that you should set after the READ/WRITE operation.     
+
+Then there are some less crucial ones, that you should know about:     
+**@ERMDE**: This is the current Error Mode of the system.      
+Depending on this value, you should either print error messages to the console, or just quietly return them to BDOS.     
+**@CNT**: The multisector count. If BDOS wants to read or write multiple sectors, it will set this field. You can safely ignore it, because BDOS will still call the READ/WRITE routines for each single sector. But you can use this value to optimize your routine.     
+     
+
+
+
 ### Notes on Section 3.4.2 Character I/O Functions
 
 ***
@@ -34,7 +67,7 @@ The routines in BIOSKRNL.ASM will look at the I/O vector words (@COVEC, @CIVEC .
 
 Once this is properly implemented, the user can change the assignments at runtime using the DEVICE command. This allows for very flexible configuration. For example if you don't use the VDP, you can turn it off to save a call for each character written to the console. One could also disable the SIO output if they use the VDP console exclusively. Or one could enable output to the printer simultaneously, to get a hardcopy of a programs output.
 
-### Notes on CPMLDR & LDRBIOS
+### Notes on Section 5.2 CPMLDR & LDRBIOS
 
 ***
 
