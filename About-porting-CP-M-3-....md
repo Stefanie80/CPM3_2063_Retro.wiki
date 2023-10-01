@@ -57,25 +57,52 @@ Depending on this value, you should either print error messages to the console, 
 
 ***
 
-This section is especially misleading. Every single function in this section is already implemented in BIOSKRNL.ASM. 
-For character output, You really have to implement a single function called "?co" and declare it public in your BIOS. 
-This function will get called with the device number in the B register. Devices are numbered by the order they appear in the device table @DEVTBL. Your ?co function must then evaluate the value in B and jump to the appropriate hardware output routine.
+This section is especially misleading.     
+Every single function in this section is already implemented in BIOSKRNL.ASM.     
+For character output, you really have to implement a single function called "?co" and declare it public in your BIOS.     
+This function will get called with the device number in the B register.      
+Devices are numbered by the order they appear in the device table @DEVTBL.      
+Your ?co function must then evaluate the value in B and jump to the appropriate hardware output routine.
 
-Input is much the same. You have to provide a public function called "?ci". It will be called with a device number in the B register. You have to evaluate the B register and call the input routine of the specified device. Those routines must follow the conventions in Section 3.4.2 when it comes to the return values.
+Input is much the same.     
+You have to provide a public function called "?ci".    
+It will be called with a device number in the B register.    
+You have to evaluate the B register and call the input routine of the specified device.     
+Those routines must follow the conventions in Section 3.4.2 when it comes to the return values.    
 
-The routines in BIOSKRNL.ASM will look at the I/O vector words (@COVEC, @CIVEC ...) and call your functions for the devices that are specified by those vectors. If you want to change the default assignments, you have to modify the values in the "?init" function at the beginning of the BOOT.ASM file. The MSB of each vector corresponds to the first device in @DEVTBL, the LSB corrsponds to the last device in @DEVTBL. You can set multiple bits in each vector to activate multiple devices. For example, my BOOT.ASM sets @COVEC to 0x9000, thus setting bits 15 and 12. This activates device 0, the A channel of the SIO, and device 3, the VDP console, for output.
+The routines in BIOSKRNL.ASM will look at the I/O vector words (@COVEC, @CIVEC ...) and     
+call your functions for the devices that are specified by those vectors.     
+If you want to change the default assignments, you have to modify the values in the "?init"     
+function at the beginning of the BOOT.ASM file.     
+The MSB of each vector corresponds to the first device in @DEVTBL,     
+the LSB corresponds to the last device in @DEVTBL.     
+You can set multiple bits in each vector to activate multiple devices.     
+For example, my BOOT.ASM sets @COVEC to 0x9000, thus setting bits 15 and 12.     
+This activates device 0, the A channel of the SIO, and device 3, the VDP console, for output.    
 
-Once this is properly implemented, the user can change the assignments at runtime using the DEVICE command. This allows for very flexible configuration. For example if you don't use the VDP, you can turn it off to save a call for each character written to the console. One could also disable the SIO output if they use the VDP console exclusively. Or one could enable output to the printer simultaneously, to get a hardcopy of a programs output.
+Once this is properly implemented, the user can change the assignments     
+at runtime using the DEVICE command. This allows for very flexible configuration.    
+For example if you don't use the VDP, you can turn it off to save a call for each    
+character written to the console. One could also disable the SIO output if they use the VDP console exclusively.     
+Or one could enable output to the printer simultaneously, to get a hardcopy of a programs output.    
+
 
 ### Notes on Section 5.2 CPMLDR & LDRBIOS
 
 ***
 
-Now that i finished rewriting my LDRBIOS, there are some findings I want to share with the world.
-First, you do not need a full XDPH for the loader. The pointers to the read/write/login routines are not needed.
-That is a minor thing, they don't hurt if they are there.
-The most important finding is about sector sizes.
-Before CP/M 3, CP/M only supported drives with 128 byte sectors. If you wanted to use a different drive, you had to do deblocking in the BIOS and hand 128 byte pieces to BDOS, basically emulating the sector size.
-This is not a requirement for CP/M 3. It can support drives with sector sizes of 128, 256, 512, 1024, 2048 or even 4096 byte sectors.
-But in order for the built-in deblocking function to work, you have to implement the MOVE function in your LDRBIOS. This function is not required otherwise, CPMLDR uses it exclusively for deblocking.
-The really frustrating part is, there actually IS a working function called "move:" in the CPMLDR. That does almost the same thing as the BIOS function. But CPMLDR doesn't use it for deblocking. 
+Now that i finished rewriting my LDRBIOS, there are some findings I want to share with the world.    
+First, you do not need a full XDPH for the loader.     
+The pointers to the read/write/login routines are not needed.    
+That is a minor thing, they don't hurt if they are there.    
+The most important finding is about sector sizes.    
+Before CP/M 3, CP/M only supported drives with 128 byte sectors.     
+If you wanted to use a different drive, you had to do deblocking in the BIOS       
+and hand 128 byte pieces to BDOS, basically emulating the sector size.    
+This is not a requirement for CP/M 3.     
+It can support drives with sector sizes of 128, 256, 512, 1024, 2048 or even 4096 byte sectors.    
+But in order for the built-in deblocking function to work,     
+you have to implement the MOVE function in your LDRBIOS.     
+This function is not required otherwise, CPMLDR uses it exclusively for deblocking.    
+The really frustrating part is, there actually IS a working function called "move:" in the CPMLDR.    
+That does almost the same thing as the BIOS function. But CPMLDR doesn't use it for deblocking.     
