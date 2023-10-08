@@ -23,7 +23,20 @@ Then, the upper half of the font (chars 128-255) are overwritten with inverted v
 
 At this time, i have created a separate ROM loader for this project. 
 
-It works pretty much the same behind the scenes. It reads the MBR, examines the partition table, and boots the first partition marked as active/bootable. The main difference is that it initializes the VDP early on with a nice logo, and both the bootloader and CP/M3 tie in nicely with that, to form a clean startup process. Yet it still is backwards compatible and should boot a card with John's implementation of CP/M 2.2 on it.
+It is a complete rewrite with little left of the original.  
+It reads the MBR, examines the partition table, and boots the first partition marked as active/bootable.
+It still initializes the VDP early on with a nice logo, and both the bootloader and CP/M3 tie in nicely with that, to form a clean startup process. Yet it still is backwards compatible and should boot a card with John's implementation of CP/M 2.2 on it.   
+The new Setup menu offers 4 configuration blocks, each of which is tied to one of the 4 possible MBR partitions by default. 
+These configuration blocks hold 16 bytes each, and are loaded into the CPU registers when the ROM hands over control to the OS or Loader. 
+Some of them have already been assigned a function, and all of it can be configured from the menu.
+In Override Mode, the partition table is ignored and all values are taken from the configuration blocks.
+That allows loading an OS from any LBA block regardless of partition boundaries. Use with Caution.
+
+Plans for the future include:
+Baudrate setting for the ROM itself
+Automatically enable VDP in COVEC if detected
+Maybe expand config area for up to 16 configurations
+Include 2nd (6x8) VDP bitmap font for Text Mode
 
 I have also written a tool called SETPART that allows the user to change the active partition flag. This tool will only work on this specific port of CP/M 3. Since the OS only sees the individual drives/partitions on the SD card, there is no native way to access the MBR, which is outside any partition. There are basically two ways around that. 
 
